@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FridgeFriend – Stop wasting food at home</title>
+<meta name="claude:search" content="A home food tracker that helps stop food waste. A full-page animated 3D fridge shows what to use first, this week and later. People add food with dates, mark it used or binned, get recipe ideas for food that is running out, keep a shopping list and see a monthly waste report. Also known as a pantry inventory or expiry date tracker.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar"><div class="w">
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="1.500" width="16" height="21" rx="3.500" fill="#a03350"/><path d="M4 9.500h16M8 5v1.800M8 12.500v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>FridgeFriend</h1>
+  <nav id="nav" aria-label="Main"><i id="pill"></i>
+    <a href="#kitchen"><svg viewBox="0 0 24 24"><path d="M6 2.500h12v19H6zM6 9.500h12M9 5.500v1.500M9 12.500v3"/></svg>Kitchen</a>
+    <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c0-2 1.500-1.500 1.500-3.500M14 7c0-2 1.500-1.500 1.500-3.500"/></svg>Recipes</a>
+    <a href="#shopping"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.500 12.500h-13zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></svg>Shopping</a>
+    <a href="#report"><svg viewBox="0 0 24 24"><path d="M4 20.500h16M7 17v-5M12 17V5M17 17V9"/></svg>Report</a>
+  </nav>
+  <button type="button" class="pri" data-act="new">Add food</button>
+</div></header>
+
+<main>
+<section id="stage"><canvas id="gl" aria-hidden="true"></canvas><div id="labels"></div><div id="tip" hidden></div><div class="w">
+  <div id="intro">
+    <h2 id="head">Opening the fridge</h2>
+    <p id="sub">Loading your food</p>
+    <div id="cta"></div>
+    <div id="places" role="group" aria-label="Storage place"></div>
+  </div>
+  <div id="view">
+    <p id="flat" hidden>The 3D fridge needs WebGL, which this browser has turned off. Your list below works as usual.</p>
+  </div>
+</div></section>
+<div id="sheet"><div class="w" id="page"></div></div>
+</main>
+
+<div id="drawer" role="dialog" aria-label="Details"></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="store.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
